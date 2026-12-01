@@ -81,3 +81,50 @@ export const caseStudies: CaseStudy[] = [
     iconType: "brain",
   }
 ];
+
+export interface DeliveredProject {
+  id: string;
+  client: string;
+  url: string;
+  industry: string;
+  title: string;
+  summary: string;
+  built: string[];
+  quote: {
+    text: string;
+    name: string;
+    role: string;
+  };
+}
+
+// Delivered work, named with the client's permission. This is the bar the
+// illustrative list above does not meet: a real client who agreed to be named.
+// AMCO's owner agreed by phone to be listed as a client and quoted (recorded by
+// Lorenzo, 2026-11-24). The quote is the owner's own written words about the live site,
+// from the owner's 2026-11-23 email, with only punctuation and a stray word tidied.
+// `built` lists what was delivered and invoiced; no figure goes in here without
+// the client agreeing to publish it.
+export const deliveredProjects: DeliveredProject[] = [
+  {
+    id: "amco-development-website",
+    client: "AMCO Development",
+    url: "https://amcodevco.com",
+    industry: "Construction",
+    title: "Website and bid intake for a general contractor",
+    summary:
+      "AMCO Development is a woman-owned general contractor in Irvine, California. I built its website from its capability statement, so the license, certifications and trades an owner checks before inviting a bid are all in one place, with a way to request a bid and for subcontractors to prequalify.",
+    built: [
+      "A website built from AMCO's capability statement, in its original colors",
+      "License, certifications and NAICS, CAGE and UEI codes in one section",
+      "The markets AMCO builds for",
+      "A Request a Bid form that feeds AMCO's Jobber account",
+      "A prequalification page for subcontractors",
+      "Hosting and domain setup",
+    ],
+    quote: {
+      text: "I think what we have uploaded right now is good. It has the original AMCO colors and just what we need to give us credibility.",
+      name: "Angela Ornelas",
+      role: "Owner, AMCO Development",
+    },
+  },
+];
