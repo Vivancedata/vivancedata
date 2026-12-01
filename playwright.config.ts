@@ -1,6 +1,11 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:4317";
+
+// Where the dry-run server writes the emails it would have sent. Set on this
+// process too, so the specs (which load this config) read the same directory.
+const outboxDir = (process.env.EMAIL_OUTBOX_DIR ||= path.resolve("reports/outbox"));
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -30,7 +35,7 @@ export default defineConfig({
         url: baseURL,
         // The e2e suite submits real forms. A dry run lets them take the
         // success path without mailing the team inbox from every CI run.
-        env: { EMAIL_DRY_RUN: "1" },
+        env: { EMAIL_DRY_RUN: "1", EMAIL_OUTBOX_DIR: outboxDir },
         reuseExistingServer: false,
         timeout: 240000,
       },

@@ -1,3 +1,6 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { Resend } from 'resend';
 import { z } from 'zod';
 
@@ -199,6 +202,13 @@ async function deliver(email: OutboundEmail): Promise<Delivery> {
     // success this module exists to prevent. Recipient and subject only --
     // the rendered body carries the visitor's own words.
     console.warn(`Email dry run: not sending "${email.subject}" to ${email.to}`);
+    // EMAIL_OUTBOX_DIR keeps what a dry run would have sent, one JSON file per
+    // email, so a test run can show the notification it produced.
+    const outbox = process.env.EMAIL_OUTBOX_DIR;
+    if (outbox) {
+      await mkdir(outbox, { recursive: true });
+      await writeFile(path.join(outbox, `${Date.now()}-${randomUUID()}.json`), JSON.stringify(email));
+    }
     return { ok: true };
   }
 
