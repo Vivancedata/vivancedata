@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PipelineDiagram, type Pipeline } from "@/components/case-studies/PipelineDiagram";
-import { caseStudies } from "@/constants/caseStudies";
+import { caseStudies, deliveredProjects } from "@/constants/caseStudies";
 
 // These illustrations depict the SHAPE of each system, never its results.
 // They previously rendered invented metrics ("↑ 68% Alert Precision") that
@@ -172,11 +172,11 @@ const CaseStudyIllustration = ({ industry }: { industry: string }) => {
 
 export const metadata: Metadata = {
   alternates: { canonical: "/case-studies" },
-  title: "Example Engagements - VivanceData",
-  description: "Composite examples showing how AI engagements are scoped and delivered in construction, the trades and logistics: the problem, the approach, and what gets handed over.",
+  title: "Delivered Work and Examples - VivanceData",
+  description: "A website and bid intake delivered for AMCO Development, a general contractor, plus composite examples of how engagements in construction, the trades and logistics are scoped.",
   keywords: ["AI engagements", "AI implementation", "AI scoping", "AI delivery", "AI solutions", "machine learning projects"],
   openGraph: {
-    title: "Example Engagements - VivanceData",
+    title: "Delivered Work and Examples - VivanceData",
     description: "Composite examples of how AI work is scoped and delivered across document intake, call capture and dispatch exceptions.",
     type: "website",
     url: "https://www.vivancedata.com/case-studies",
@@ -191,7 +191,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Example Engagements - VivanceData",
+    title: "Delivered Work and Examples - VivanceData",
     description: "Composite examples of how AI work is scoped and delivered.",
     images: ["https://www.vivancedata.com/images/banner.png"],
   },
@@ -201,15 +201,68 @@ export const metadata: Metadata = {
 export default function CaseStudiesPage() {
   return (
     <Container>
+      <div className="mb-12">
+        <Heading className="mb-4 font-display text-serif-xl">Delivered work and examples</Heading>
+        <Paragraph className="max-w-[62ch] text-body-lg">
+          First, work that has shipped for a named client. Then four example engagements that show
+          how a job gets scoped.
+        </Paragraph>
+      </div>
+
+      <section aria-labelledby="delivered-heading" className="mb-24">
+        <h2 id="delivered-heading" className="mb-8 font-display text-serif-lg">Delivered</h2>
+        <div className="space-y-12">
+          {deliveredProjects.map((project) => (
+            <article
+              key={project.id}
+              className="grid grid-cols-1 gap-8 rounded-xl border border-rule p-6 md:grid-cols-2 md:gap-12 md:p-10"
+            >
+              <div>
+                <div className="mb-4 inline-block rounded-pill border border-rule px-3 py-1 text-label uppercase text-mute">
+                  {project.industry}
+                </div>
+                <h3 className="mb-2 font-display text-serif-md">{project.client}</h3>
+                <p className="mb-4 font-display text-serif-sm">{project.title}</p>
+                <p className="mb-6 text-muted-foreground">{project.summary}</p>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-foreground underline underline-offset-4"
+                >
+                  Visit {project.url.replace(/^https?:\/\//, "")}
+                </a>
+              </div>
+              <div>
+                <h4 className="mb-2 font-display text-serif-sm">What was built</h4>
+                <ul className="mb-8 list-disc list-inside space-y-1 text-muted-foreground">
+                  {project.built.map((item) => (
+                    <li key={`${project.id}-${item}`}>{item}</li>
+                  ))}
+                </ul>
+                <figure className="border-l-2 border-brand pl-4">
+                  <blockquote className="text-body-lg text-foreground">
+                    &ldquo;{project.quote.text}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-2 text-body-sm text-muted-foreground">
+                    {project.quote.name}, {project.quote.role}
+                  </figcaption>
+                </figure>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <div className="mb-16">
-        <Heading className="mb-4 font-display text-serif-xl">Example engagements</Heading>
+        <h2 className="mb-4 font-display text-serif-lg">Example engagements</h2>
         <Paragraph className="max-w-[62ch] text-body-lg">
           Four shapes of work written out end to end: what goes wrong, what gets built, and what
           changes once it runs. They show how a job gets scoped, not jobs already done.
         </Paragraph>
         <div className="mt-6 max-w-[72ch]">
           <div className="bg-warning/10 border border-warning rounded-md p-4 text-sm text-foreground">
-            <p className="font-medium">Note: these are composite examples, not delivered engagements. No client is named and no outcome is quantified, because none of this has been measured with a client who agreed to publish it.</p>
+            <p className="font-medium">Note: the four examples below are composites, not delivered engagements. No client is named in them and no outcome is quantified, because none of this has been measured with a client who agreed to publish it.</p>
           </div>
         </div>
       </div>
@@ -232,20 +285,20 @@ export default function CaseStudiesPage() {
               <div className="mb-4 inline-block rounded-pill border border-rule px-3 py-1 text-label uppercase text-mute">
                 {study.industry}
               </div>
-              <h2 className="mb-4 font-display text-serif-lg">{study.title}</h2>
+              <h3 className="mb-4 font-display text-serif-lg">{study.title}</h3>
               
               <div className="mb-4">
-                <h3 className="mb-2 font-display text-serif-sm">Challenge</h3>
+                <h4 className="mb-2 font-display text-serif-sm">Challenge</h4>
                 <p className="text-muted-foreground">{study.challenge}</p>
               </div>
               
               <div className="mb-4">
-                <h3 className="mb-2 font-display text-serif-sm">Solution</h3>
+                <h4 className="mb-2 font-display text-serif-sm">Solution</h4>
                 <p className="text-muted-foreground">{study.solution}</p>
               </div>
               
               <div className="mb-6">
-                <h3 className="mb-2 font-display text-serif-sm">Results</h3>
+                <h4 className="mb-2 font-display text-serif-sm">Results</h4>
                 <ul className="list-disc list-inside text-muted-foreground space-y-1">
                   {study.results.map((result) => (
                     <li key={`${study.id}-${result}`}>{result}</li>

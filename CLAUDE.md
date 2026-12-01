@@ -65,10 +65,11 @@ All page content lives in `src/constants/` as typed TypeScript objects. **When a
 Key constants files:
 - `navigation.ts` — header dropdowns, footer links, social links (update this when adding pages)
 - `clients.ts`, `team.ts` — logo/people data. There is deliberately
-  no `testimonials.ts`: the practice has no clients who have agreed to be quoted,
-  and the file that used to exist held four invented quotes. Do not re-add a
-  testimonial, a client logo, or a named case study until a real client has
-  agreed in writing to that specific wording.
+  no `testimonials.ts`: the file that used to exist held four invented quotes.
+  The one named client is AMCO, in `deliveredProjects` in `caseStudies.ts`,
+  quoted in its owner's own written words (see PRODUCT.md, Evidence on Hand).
+  Do not add another testimonial, client logo or named case study unless the
+  client has agreed to it, and never attribute words a client didn't write.
 - `integrations.ts` — integration logos (uses jsDelivr CDN for Simple Icons; not all brands exist in the package)
 - `caseStudies.ts`, `services.ts`, `pricing.ts`, `faq.ts`, `welcome.ts`, `process.ts`, `methodology.ts`, `resources.ts`, `trust.ts`, `useCases.ts`
 

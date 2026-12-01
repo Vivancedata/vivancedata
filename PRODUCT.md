@@ -127,8 +127,11 @@ The recurring material of their day, and of any engagement:
 **The practice has had one paying client: a website build for a local business,
 paid in October 2026. Apart from the website offer added 2026-11-14, it has
 delivered none of the work this site sells.** That
-client is not named anywhere on the site and has not agreed in writing to be
-named, so the job is not usable as proof. For every claim the site makes about
+client is AMCO Development, a general contractor. Its owner agreed by phone to
+be named and quoted (recorded by Lorenzo, 2026-11-24), and on 2026-12-01 Lorenzo
+chose to publish it on `/case-studies` before a written testimonial arrived.
+The quote shown is the owner's own written words about the site from a 2026-11-23
+email, not wording drafted on the owner's behalf. For every claim the site makes about
 call handling, paperwork and field systems, the practice is still
 pre-first-client. This governs what may ever appear on the site and is the most
 load-bearing fact in this record. (Corrected 2026-11-09: this section used to
@@ -158,11 +161,13 @@ Real and usable:
 
 Absences future work must not fabricate:
 
-- No testimonials. Four invented ones were removed; `testimonials.ts`
-  deliberately does not exist.
+- No invented testimonials. Four were removed; `testimonials.ts` deliberately
+  does not exist. The one quote on the site is AMCO's, kept in
+  `deliveredProjects` in `caseStudies.ts` and verbatim from the client's own
+  email. Never draft a quote and attribute it to a client.
 - No client logos. `clients.ts` holds industries and what gets built in them,
   never company names.
-- No named case studies. The four entries in `caseStudies.ts` are illustrative
+- One named client, AMCO (`deliveredProjects`). The four `caseStudies` entries are illustrative
   engagements with an unnamed "Illustrative …" client and deliberately
   qualitative results. Its own comment states the rule: **no number goes in
   without a named client who has agreed in writing to publish it.**
