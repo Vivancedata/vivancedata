@@ -101,7 +101,7 @@ export interface DeliveredProject {
 // illustrative list above does not meet: a real client who agreed to be named.
 // AMCO's owner agreed by phone to be listed as a client and quoted (recorded by
 // Lorenzo, 2026-11-24). The quote is the owner's own written words about the live site,
-// from her 2026-11-23 email, with only punctuation and a stray word tidied.
+// from the owner's 2026-11-23 email, with only punctuation and a stray word tidied.
 // `built` lists what was delivered and invoiced; no figure goes in here without
 // the client agreeing to publish it.
 export const deliveredProjects: DeliveredProject[] = [
