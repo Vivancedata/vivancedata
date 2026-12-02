@@ -1,3 +1,6 @@
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { POST } from "../../src/app/api/contact/route";
@@ -160,6 +163,36 @@ describe("POST /api/contact", () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toMatchObject({ success: true });
     expect(sendMock).not.toHaveBeenCalled();
+  });
+
+  it("writes the notification it would have sent to EMAIL_OUTBOX_DIR under a dry run", async () => {
+    const outbox = await mkdtemp(path.join(tmpdir(), "outbox-"));
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubEnv("EMAIL_DRY_RUN", "1");
+    vi.stubEnv("EMAIL_OUTBOX_DIR", outbox);
+    vi.stubEnv("CONTACT_FORM_TO_EMAIL", "owner@example.com");
+
+    try {
+      const response = await postContact(
+        { ...validBody, phone: "555-0142" },
+        "198.51.100.24"
+      );
+
+      expect(response.status).toBe(200);
+      expect(sendMock).not.toHaveBeenCalled();
+      const files = await readdir(outbox);
+      expect(files).toHaveLength(1);
+      const email = JSON.parse(await readFile(path.join(outbox, files[0]), "utf8"));
+      expect(email).toMatchObject({
+        to: "owner@example.com",
+        replyTo: "dana@example.com",
+        subject: "New Contact Form Submission from Dana O'Brien",
+      });
+      expect(email.html).toContain("555-0142");
+      expect(email.html).toContain("We re-key submittals by hand");
+    } finally {
+      await rm(outbox, { recursive: true, force: true });
+    }
   });
 
   it("rejects a service that is not on the form instead of crashing", async () => {
