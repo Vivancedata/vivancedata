@@ -235,26 +235,26 @@ export default function CaseStudiesPage() {
               </div>
               <div>
                 <h4 className="mb-2 font-display text-serif-sm">What was built</h4>
-                <ul className="mb-8 list-disc list-inside space-y-1 text-muted-foreground">
+                <ul className="list-disc list-inside space-y-1 text-muted-foreground">
                   {project.built.map((item) => (
                     <li key={`${project.id}-${item}`}>{item}</li>
                   ))}
                 </ul>
-                <figure className="border-l-2 border-brand pl-4">
-                  <blockquote className="space-y-3 text-body-lg text-foreground">
-                    {project.quote.paragraphs.map((paragraph, i, all) => (
-                      <p key={paragraph}>
-                        {i === 0 && "\u201C"}
-                        {paragraph}
-                        {i === all.length - 1 && "\u201D"}
-                      </p>
-                    ))}
-                  </blockquote>
-                  <figcaption className="mt-2 text-body-sm text-muted-foreground">
-                    {project.quote.name}, {project.quote.role}
-                  </figcaption>
-                </figure>
               </div>
+              <figure className="border-l-2 border-brand pl-4 md:col-span-2">
+                <blockquote className="max-w-[72ch] space-y-3 text-body-lg text-foreground">
+                  {project.quote.paragraphs.map((paragraph, i, all) => (
+                    <p key={paragraph}>
+                      {i === 0 && "\u201C"}
+                      {paragraph}
+                      {i === all.length - 1 && "\u201D"}
+                    </p>
+                  ))}
+                </blockquote>
+                <figcaption className="mt-2 text-body-sm text-muted-foreground">
+                  {project.quote.name}, {project.quote.role}
+                </figcaption>
+              </figure>
             </article>
           ))}
         </div>
