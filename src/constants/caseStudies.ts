@@ -91,7 +91,7 @@ export interface DeliveredProject {
   summary: string;
   built: string[];
   quote: {
-    text: string;
+    paragraphs: string[];
     name: string;
     role: string;
   };
@@ -100,8 +100,9 @@ export interface DeliveredProject {
 // Delivered work, named with the client's permission. This is the bar the
 // illustrative list above does not meet: a real client who agreed to be named.
 // AMCO's owner agreed by phone to be listed as a client and quoted (recorded by
-// Lorenzo, 2026-11-24). The quote is the owner's own written words about the live site,
-// from the owner's 2026-11-23 email, with only punctuation and a stray word tidied.
+// Lorenzo, 2026-11-24). The quote is the testimonial the owner wrote for this site
+// and emailed on 2026-12-07, word for word; only her sign-off line was moved into
+// `name` and `role`, with the title from her email signature.
 // `built` lists what was delivered and invoiced; no figure goes in here without
 // the client agreeing to publish it.
 export const deliveredProjects: DeliveredProject[] = [
@@ -122,7 +123,11 @@ export const deliveredProjects: DeliveredProject[] = [
       "Hosting and domain setup",
     ],
     quote: {
-      text: "I think what we have uploaded right now is good. It has the original AMCO colors and just what we need to give us credibility.",
+      paragraphs: [
+        "Working with Lorenzo on the development of my company's website was a great experience. As a new business owner, I had a vision for what I wanted to communicate but needed guidance on how to bring it all together.",
+        "Lorenzo took the time to understand my business, its goals, and the direction I wanted to take it. He provided valuable recommendations, paid attention to the smallest details, and transformed my initial ideas into a professional, functional website that truly represents AMCO Development.",
+        "What I appreciated most was his ability to take my vision and elevate it while making the entire process easier for me. I'm extremely happy with the final result and would highly recommend him to anyone looking to establish or improve their company's online presence.",
+      ],
       name: "Angela Ornelas",
       role: "Owner, AMCO Development",
     },
