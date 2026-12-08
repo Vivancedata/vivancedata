@@ -241,8 +241,14 @@ export default function CaseStudiesPage() {
                   ))}
                 </ul>
                 <figure className="border-l-2 border-brand pl-4">
-                  <blockquote className="text-body-lg text-foreground">
-                    &ldquo;{project.quote.text}&rdquo;
+                  <blockquote className="space-y-3 text-body-lg text-foreground">
+                    {project.quote.paragraphs.map((paragraph, i, all) => (
+                      <p key={paragraph}>
+                        {i === 0 && "\u201C"}
+                        {paragraph}
+                        {i === all.length - 1 && "\u201D"}
+                      </p>
+                    ))}
                   </blockquote>
                   <figcaption className="mt-2 text-body-sm text-muted-foreground">
                     {project.quote.name}, {project.quote.role}

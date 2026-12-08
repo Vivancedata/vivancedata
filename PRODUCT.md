@@ -130,8 +130,8 @@ delivered none of the work this site sells.** That
 client is AMCO Development, a general contractor. Its owner agreed by phone to
 be named and quoted (recorded by Lorenzo, 2026-11-24), and on 2026-12-01 Lorenzo
 chose to publish it on `/case-studies` before a written testimonial arrived.
-The quote shown is the owner's own written words about the site from a 2026-11-23
-email, not wording drafted on the owner's behalf. For every claim the site makes about
+The owner's written testimonial arrived on 2026-12-07 and replaced the earlier
+quote; it is shown word for word, not wording drafted on the owner's behalf. For every claim the site makes about
 call handling, paperwork and field systems, the practice is still
 pre-first-client. This governs what may ever appear on the site and is the most
 load-bearing fact in this record. (Corrected 2026-11-09: this section used to
