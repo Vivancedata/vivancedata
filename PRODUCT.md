@@ -206,10 +206,7 @@ record, and "decision provenance" is not the word "proven".
 ## Accessibility & Inclusion
 
 CI enforces per-route Lighthouse floors, and a drop below any of them fails the
-build: performance 99, **accessibility 96**, SEO 100. The accessibility floor
-sits at 96 rather than 100 because of known colour-contrast defects tracked in
-issue #26 — an accepted, recorded debt, not a standard. Raising the floor when
-the real score improves is the documented expectation.
+build: performance 99, **accessibility 100**, best-practices 100, SEO 100.
 
 Heading order is treated as a real constraint: a heading-order violation on the
 homepage cost the accessibility floor once already and was fixed by promoting
