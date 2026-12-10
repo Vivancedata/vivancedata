@@ -5,6 +5,7 @@ import Process from "@/components/home/Process";
 import Pricing from "@/components/home/Pricing";
 import { DemoBooking } from "@/components/home/DemoBooking";
 import { Metadata } from "next";
+import { homeJsonLd } from "@/lib/structuredData";
 
 // Search and social copy tracks the hero. A contractor searching for this does
 // not type "intelligent automation" -- they type the trade and the problem, so
@@ -36,60 +37,6 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD schema for the homepage.
-//
-// Keep the name and description here in step with `metadata` above. They drifted
-// once already: the visible copy was rewritten for the blue-collar niche while
-// this object kept "AI Solutions for Modern Businesses" and "Transforming
-// Businesses Through Intelligent Automation", so search engines carried on
-// reading the old positioning out of the structured data after it had gone from
-// the page. Structured data is not decoration -- it is the version Google quotes.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.vivancedata.com/#organization",
-      "name": "VivanceData",
-      "url": "https://www.vivancedata.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.vivancedata.com/icons/Logo.png",
-        "width": 180,
-        "height": 60
-      },
-      "description": "VivanceData builds small, specific AI systems for construction, HVAC, logistics and manufacturing businesses: after-hours call handling and document intake, built on the client's own paperwork.",
-      "sameAs": [
-        "https://github.com/Vivancedata",
-        "https://www.linkedin.com/in/lorenzo-scaturchio"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.vivancedata.com/#website",
-      "url": "https://www.vivancedata.com",
-      "name": "VivanceData - AI for construction, HVAC, logistics and manufacturing",
-      "description": "After-hours calls answered and booked. Permits and delivery paperwork read instead of re-keyed.",
-      "publisher": {
-        "@id": "https://www.vivancedata.com/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.vivancedata.com/#webpage",
-      "url": "https://www.vivancedata.com",
-      "name": "VivanceData - AI for construction, HVAC, logistics and manufacturing",
-      "description": "Small, specific AI systems for trades and field operations, proved on your own documents before you pay for a build.",
-      "isPartOf": {
-        "@id": "https://www.vivancedata.com/#website"
-      },
-      "about": {
-        "@id": "https://www.vivancedata.com/#organization"
-      }
-    }
-  ]
-};
-
 /*
  * Six bands and a footer, in the order a buyer needs them: what the problem is,
  * proof that anything works at all, whether it is their trade, how the work
@@ -114,7 +61,7 @@ export default function Home() {
       <script
         id="homepage-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }}
       />
       <Welcome />
       <NightLog />

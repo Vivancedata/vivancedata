@@ -3,6 +3,7 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import { notFound } from 'next/navigation';
 import { BlogLayout } from '@/components/blog/BlogLayout';
 import { Metadata } from 'next';
+import { ORGANIZATION_ID } from '@/lib/structuredData';
 import type { BlogPost } from '@/types/blog';
 import {
   findBlogPostPath,
@@ -156,11 +157,13 @@ async function getBlogPostData(slug: string, filePath: string) {
     "dateModified": meta.updated ?? meta.date,
     "author": {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       "name": "VivanceData",
       "url": "https://www.vivancedata.com"
     },
     "publisher": {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       "name": "VivanceData",
       "logo": {
         "@type": "ImageObject",
