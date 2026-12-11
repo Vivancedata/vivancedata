@@ -1,5 +1,6 @@
 import Welcome from "@/components/home/Welcome";
 import ClientLogos from "@/components/home/ClientLogos";
+import DemoVideo from "@/components/home/DemoVideo";
 import NightLog from "@/components/home/NightLog";
 import Process from "@/components/home/Process";
 import Pricing from "@/components/home/Pricing";
@@ -54,6 +55,10 @@ export const metadata: Metadata = {
  * FAQ, a second contact form and a third closing CTA.
  *
  * There is exactly one ask on this page now, and it is DemoBooking.
+ *
+ * The narrated demo video sits between the hero and the night log: it is the
+ * same pitch in the founder's own voice, for the visitor who would rather
+ * watch 47 seconds than read the page.
  */
 export default function Home() {
   return (
@@ -64,6 +69,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }}
       />
       <Welcome />
+      <DemoVideo />
       <NightLog />
       <ClientLogos />
       <Process />
