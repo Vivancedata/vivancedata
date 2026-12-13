@@ -31,6 +31,9 @@ const ROUTES = [
   "/resources",
   "/tools/use-cases",
   "/responsible-ai",
+  // The 404 page: the one route in this list that reveals its heading with
+  // `m.*`. Any unmatched path renders it.
+  "/no-such-page",
 ];
 
 test.describe("pages render visible content", () => {
@@ -49,7 +52,8 @@ test.describe("pages render visible content", () => {
       const hiddenByOpacity = await heading.evaluate((el) => {
         let node: HTMLElement | null = el as HTMLElement;
         while (node && node !== document.body) {
-          if (Number(getComputedStyle(node).opacity) === 0) {
+          // Not `=== 0`: framer-motion renders a mounted `opacity: 0` as 0.001.
+          if (Number(getComputedStyle(node).opacity) < 0.01) {
             return {
               tag: node.tagName,
               className: String(node.className).slice(0, 80),
@@ -62,7 +66,7 @@ test.describe("pages render visible content", () => {
 
       expect(
         hiddenByOpacity,
-        `Heading on ${route} is inside an ancestor with opacity 0 -- the page ` +
+        `Heading on ${route} is inside an ancestor with near-zero opacity -- the page ` +
           `renders blank even though its text is present. This is what the ` +
           `missing LazyMotion provider caused.`
       ).toBeNull();
