@@ -31,7 +31,13 @@ const ROUTES = [
   "/resources",
   "/tools/use-cases",
   "/responsible-ai",
+  // The only route whose heading is itself an `m.*` reveal (NotFoundContent
+  // wraps it in its own LazyMotion), so a broken provider leaves it hidden.
+  "/this-page-does-not-exist",
 ];
+
+// framer-motion 15 mounts hidden elements at opacity 0.001, not 0.
+const HIDDEN_OPACITY_BELOW = 0.01;
 
 test.describe("pages render visible content", () => {
   for (const route of ROUTES) {
@@ -46,10 +52,10 @@ test.describe("pages render visible content", () => {
 
       // toBeVisible() does not catch an ancestor at opacity 0 -- the element is
       // laid out and non-hidden, it simply cannot be seen. Walk the chain.
-      const hiddenByOpacity = await heading.evaluate((el) => {
+      const hiddenByOpacity = await heading.evaluate((el, threshold) => {
         let node: HTMLElement | null = el as HTMLElement;
         while (node && node !== document.body) {
-          if (Number(getComputedStyle(node).opacity) === 0) {
+          if (Number(getComputedStyle(node).opacity) < threshold) {
             return {
               tag: node.tagName,
               className: String(node.className).slice(0, 80),
@@ -58,11 +64,11 @@ test.describe("pages render visible content", () => {
           node = node.parentElement;
         }
         return null;
-      });
+      }, HIDDEN_OPACITY_BELOW);
 
       expect(
         hiddenByOpacity,
-        `Heading on ${route} is inside an ancestor with opacity 0 -- the page ` +
+        `Heading on ${route} is inside an ancestor with near-zero opacity -- the page ` +
           `renders blank even though its text is present. This is what the ` +
           `missing LazyMotion provider caused.`
       ).toBeNull();
